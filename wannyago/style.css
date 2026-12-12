@@ -81,3 +81,31 @@ footer.site { text-align: center; color: var(--sub); font-size: 13px; padding: 2
 footer.site a { color: var(--sub); margin: 0 6px; white-space: nowrap; }
 header.site .brand { flex-basis: 100%; font-size: 12px; font-weight: 700; letter-spacing: .12em; color: var(--sub); text-decoration: none; line-height: 1.4; }
 table.kv th, table.kv td { overflow-wrap: anywhere; }
+
+.lp .wrap { max-width: 680px; }
+.lp p, .lp figcaption, .lp .price { text-wrap: pretty; word-break: auto-phrase; }
+.lp .price a { white-space: nowrap; }
+.lp-hero { background: #2A3157; }
+.lp-hero img { display: block; width: 100%; max-width: 680px; height: auto; max-height: 46vh; max-height: 46svh; object-fit: cover; object-position: 50% 76%; margin: 0 auto; }
+@media (min-width: 600px) { .lp-hero img { object-position: 50% 92%; } }
+.lp-top { text-align: center; padding-top: 12px; }
+.lp-app { display: flex; align-items: center; justify-content: center; gap: 10px; text-align: left; }
+.lp-app img { border-radius: 13px; width: 48px; height: 48px; }
+.lp-app b { display: block; font-size: 17px; line-height: 1.3; }
+.lp-app span { display: block; font-size: 13px; line-height: 1.4; color: var(--sub); }
+.lp-top h1 { font-size: 28px; line-height: 1.35; margin: 12px 0 6px; }
+.lp-top .lead { font-size: min(16px, 4.5vw); line-height: 1.6; margin: 0 0 14px; }
+.lp-get { display: block; max-width: 400px; margin: 0 auto; padding: 15px 16px; border-radius: 999px; background: #C8460F; color: #fff; font-size: 18px; font-weight: 800; line-height: 1.3; text-align: center; text-decoration: none; box-shadow: 0 4px 0 #8F300A; }
+.lp-get:active { transform: translateY(3px); box-shadow: 0 1px 0 #8F300A; }
+.lp-note { font-size: 14px; color: var(--sub); margin: 12px 0 0; }
+.lp-shots h2 { text-align: center; font-size: 22px; margin: 32px 0 12px; }
+.lp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
+.lp-grid figure { margin: 0; }
+.lp-grid img { display: block; width: 100%; height: auto; border-radius: 16px; }
+.lp-grid figcaption { font-size: 14px; line-height: 1.6; color: var(--sub); margin-top: 8px; }
+.lp-grid figcaption b { display: block; font-size: 16px; color: var(--ink); }
+.lp .lp-plain { border-color: var(--line); }
+.lp .lp-plain h3 { color: var(--ink); }
+.lp-bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255, 249, 239, .95); border-top: 1px solid var(--line); transform: translateY(110%); visibility: hidden; transition: transform .2s, visibility .2s; }
+.lp-bar.on { transform: none; visibility: visible; }
+.lp footer.site { padding-bottom: 110px; }
