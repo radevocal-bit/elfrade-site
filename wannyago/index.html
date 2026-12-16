@@ -11,12 +11,12 @@
 <meta property="og:url" content="https://elfrade.com/wannyago/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon-winter-256.jpg">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=1216">
 </head>
 <body class="lp">
 
 <div class="lp-hero">
-  <img src="img/lp-hero-xmas.jpg" width="900" height="750" alt="クリスマスの街に、サンタの服を着たトイプードルと、白いポメラニアン、黒いダックスが並んでいる">
+  <img src="img/lp-hero-donoko.jpg" width="900" height="665" alt="うちの子は、どの子？ トイプードル、ポメラニアン、ダックス、茶トラと三毛の猫が並んでいる">
 </div>
 
 <main class="wrap lp-top">
@@ -24,11 +24,18 @@
     <img src="img/icon-winter-256.jpg" width="56" height="56" alt="">
     <div><b>わんにゃ〜ご〜</b><span>犬と猫の育成ゲーム・iPhone用</span></div>
   </div>
-  <h1 id="lpHead">うちの子と、<br>クリスマスの街へ。</h1>
-  <p class="lead" id="lpLead">街をゴールすると、<b>サンタの帽子と服</b>がもらえます。<br>12月26日の朝5時まで。</p>
+  <h1>犬種も毛色も、<br>何度でも選び直せます。</h1>
   <a class="lp-get" href="https://apps.apple.com/jp/app/id6834220746">App Storeで無料で入れる</a>
   <p class="lp-note">ダウンロードも遊ぶのも無料。登録はいりません。</p>
+  <p class="lead">犬は10犬種、猫もいます。<br>5匹まで一緒に暮らせて、服も着せられます。</p>
 </main>
+
+<section class="wrap" id="lpXmas" hidden>
+  <div class="lp-xmas">
+    <img src="img/lp-hero-xmas.jpg" loading="lazy" width="900" height="750" alt="クリスマスの街に、サンタの服を着たトイプードルと、白いポメラニアン、黒いダックスが並んでいる">
+    <p><b>クリスマスの街へ</b>街をゴールすると、サンタの帽子と服がもらえます。<br>12月26日の朝5時まで。</p>
+  </div>
+</section>
 
 <section class="wrap lp-shots">
   <h2>できること</h2>
@@ -62,10 +69,7 @@
 <div class="lp-bar" id="lpBar"><a class="lp-get" href="https://apps.apple.com/jp/app/id6834220746">App Storeで無料で入れる</a></div>
 
 <script>
-if (Date.now() >= Date.parse('2026-12-26T05:00:00+09:00')) {
-  document.getElementById('lpHead').innerHTML = 'うちの子と、<br>まいにちいっしょ。';
-  document.getElementById('lpLead').textContent = '似せてむかえて、服を着せて、いっしょに散歩。';
-}
+document.getElementById('lpXmas').hidden = Date.now() >= Date.parse('2026-12-26T05:00:00+09:00');
 (function () {
   var bar = document.getElementById('lpBar'), btn = document.querySelector('.lp-top .lp-get');
   if (!('IntersectionObserver' in window)) return;

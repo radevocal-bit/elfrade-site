@@ -85,16 +85,20 @@ table.kv th, table.kv td { overflow-wrap: anywhere; }
 .lp .wrap { max-width: 680px; }
 .lp p, .lp figcaption, .lp .price { text-wrap: pretty; word-break: auto-phrase; }
 .lp .price a { white-space: nowrap; }
-.lp-hero { background: #2A3157; }
-.lp-hero img { display: block; width: 100%; max-width: 680px; height: auto; max-height: 46vh; max-height: 46svh; object-fit: cover; object-position: 50% 76%; margin: 0 auto; }
-@media (min-width: 600px) { .lp-hero img { object-position: 50% 92%; } }
+.lp-hero { background: #F0765A; }
+.lp-hero img { display: block; width: 100%; max-width: 540px; height: auto; margin: 0 auto; }
+@media (max-height: 480px) { .lp-hero img { width: auto; max-width: 100%; max-height: 56vh; max-height: 56svh; } }
 .lp-top { text-align: center; padding-top: 12px; }
 .lp-app { display: flex; align-items: center; justify-content: center; gap: 10px; text-align: left; }
 .lp-app img { border-radius: 13px; width: 48px; height: 48px; }
 .lp-app b { display: block; font-size: 17px; line-height: 1.3; }
 .lp-app span { display: block; font-size: 13px; line-height: 1.4; color: var(--sub); }
-.lp-top h1 { font-size: 28px; line-height: 1.35; margin: 12px 0 6px; }
-.lp-top .lead { font-size: min(16px, 4.5vw); line-height: 1.6; margin: 0 0 14px; }
+.lp-top h1 { font-size: 25px; line-height: 1.35; margin: 10px 0 14px; }
+.lp-top .lead { font-size: min(17px, 4.6vw); line-height: 1.6; margin: 14px 0 0; }
+.lp-xmas { margin-top: 26px; border-radius: 18px; overflow: hidden; background: #fff; border: 1px solid var(--line); }
+.lp-xmas img { display: block; width: 100%; height: auto; max-height: 300px; object-fit: cover; object-position: 50% 80%; }
+.lp-xmas p { margin: 0; padding: 12px 16px 14px; font-size: 15px; line-height: 1.6; }
+.lp-xmas b { display: block; font-size: 17px; }
 .lp-get { display: block; max-width: 400px; margin: 0 auto; padding: 15px 16px; border-radius: 999px; background: #C8460F; color: #fff; font-size: 18px; font-weight: 800; line-height: 1.3; text-align: center; text-decoration: none; box-shadow: 0 4px 0 #8F300A; }
 .lp-get:active { transform: translateY(3px); box-shadow: 0 1px 0 #8F300A; }
 .lp-note { font-size: 14px; color: var(--sub); margin: 12px 0 0; }
