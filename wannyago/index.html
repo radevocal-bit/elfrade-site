@@ -41,7 +41,9 @@
   <h2>できること</h2>
   <div class="lp-grid">
     <figure><img loading="lazy" src="img/lp-uchinoko.jpg?v=1216b" width="600" height="1137" alt="犬種を選んで、うちの子をむかえる画面"><figcaption><b>うちの子に似せる</b>犬は10犬種。毛色、耳、目も選べます。猫もいます。</figcaption></figure>
+    <figure><img loading="lazy" src="img/lp-kaku.jpg?v=108" width="600" height="1137" alt="ダックスの服に、花と名前を描いている画面"><figcaption><b>服を描く</b>無地の服に好きな柄を描くと、そのまま着せられます。</figcaption></figure>
     <figure><img loading="lazy" src="img/lp-kisekae.jpg?v=1216b" width="600" height="1137" alt="服と帽子を着たトイプードルの、服を選ぶ画面"><figcaption><b>服を着せる</b>帽子や服を着せて、そのまま散歩に行けます。</figcaption></figure>
+    <figure><img loading="lazy" src="img/lp-miseai.jpg?v=108" width="600" height="1137" alt="描いた服を着た3匹が、わんにゃごランで会っている画面"><figcaption><b>見せ合う</b>わんにゃごランで、ほかの人の子と会えます。</figcaption></figure>
     <figure><img loading="lazy" src="img/lp-sanpo.jpg?v=1216c" width="600" height="1137" alt="夢の世界の、大きな桜の木の前に2匹が並んでいる画面"><figcaption><b>いっしょに散歩</b>近所も、夢の世界も、<br>うちの子と歩けます。</figcaption></figure>
     <figure><img loading="lazy" src="img/lp-race.jpg?v=1216b" width="600" height="1137" alt="うちの子がレースで走っている画面"><figcaption><b>レースに出る</b>散歩や遊びで育てた力で、レースに挑戦します。</figcaption></figure>
   </div>
@@ -51,12 +53,13 @@
   <div class="price">
     <h3>料金</h3>
     ダウンロードも遊ぶのも無料です。服・ショップの画面に広告が出ます（服や帽子を1つでも買うと出なくなります）。<br>
-    服と帽子の一部（1つ100円〜300円）は買い切りです。
+    服と帽子の一部（1つ100円〜300円）は買い切りです。<br>
+    自分で描く服は、着る腹巻の1着目が無料です。そのほかは服300円、帽子や小物100円で、こちらも買い切りです。
   </div>
   <div class="price lp-plain">
     <h3>写真と記録</h3>
     写真や記録は、あなたのiPhoneの中に保存します。iCloud（あなただけが見られる場所）にも自動で保存できます。どちらも運営者には届きません。<br>
-    オンラインのわんにゃごランでは、うちの子の名前と見た目、プレイヤーネームがほかの人に見えます。<a href="privacy.html">くわしく</a>
+    オンラインのわんにゃごランや、「みんなに見せる」を選んだときは、うちの子の名前と見た目（自分で描いた服も）、プレイヤーネームがほかの人に見えます。<a href="privacy.html">くわしく</a>
   </div>
 </section>
 
@@ -74,6 +77,43 @@ document.getElementById('lpXmas').hidden = Date.now() >= Date.parse('2026-12-26T
   var bar = document.getElementById('lpBar'), btn = document.querySelector('.lp-top .lp-get');
   if (!('IntersectionObserver' in window)) return;
   new IntersectionObserver(function (e) { bar.classList.toggle('on', !e[0].isIntersecting && e[0].boundingClientRect.top < 0); }).observe(btn);
+})();
+</script>
+<script>
+/* 数えるだけ：開いた数と「App Storeで無料で入れる」を押した数（来た元の種類だけ。クッキーは使わない・名前や番号は送らない） */
+(function () {
+  /* ★ Apple の印はここだけ：PT に番号を入れると、ストアへのリンクに付く（空なら今のリンクのまま・このscriptが動かないときも今のリンクのまま） */
+  var PT = '118920900', CT = { insta: 'insta', tiktok: 'tiktok', search: 'search', other: 'site' };
+  var TO = 'https://wonderrobe-dogrun.rift-rally-relay.workers.dev/stats/site';
+  var ua = navigator.userAgent || '', ref = '', mem = {};
+  try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+  function get(k) { try { return sessionStorage.getItem(k) || mem[k]; } catch (e) { return mem[k]; } }
+  function set(k, v) { mem[k] = v; try { sessionStorage.setItem(k, v); } catch (e) {} }
+  function find() {
+    if (/[?&]fbclid=/.test(location.search) || /(^|\.)(instagram|facebook|fb)\.com$/.test(ref) || /Instagram|FBAN|FBAV/.test(ua)) return 'insta';
+    if (/[?&]ttclid=/.test(location.search) || /(^|\.)tiktok\.com$/.test(ref) || /TikTok|musical_ly|BytedanceWebview/i.test(ua)) return 'tiktok';
+    if (/(^|\.)(google\.[a-z.]+|bing\.com|duckduckgo\.com|ecosia\.org)$/.test(ref) || /(^|\.)search\.yahoo\.(com|co\.jp)$/.test(ref)) return 'search';
+    return 'other';
+  }
+  var from = get('wr.from') || find();
+  set('wr.from', from);
+  function send(what) {
+    try {
+      if (location.hostname !== 'elfrade.com' || navigator.webdriver || get('wr.' + what)) return;
+      set('wr.' + what, '1');
+      var body = JSON.stringify({ what: what, from: from });
+      if (navigator.sendBeacon && navigator.sendBeacon(TO, body)) return;
+      if (window.fetch) fetch(TO, { method: 'POST', body: body, keepalive: true, credentials: 'omit', mode: 'no-cors' }).catch(function () {});
+    } catch (e) {}
+  }
+  var links = document.querySelectorAll('.lp-get');
+  for (var i = 0; i < links.length; i++) {
+    if (PT) links[i].href = 'https://apps.apple.com/jp/app/id6834220746?pt=' + PT + '&ct=' + CT[from] + '&mt=8';
+    links[i].addEventListener('click', function () { send('go'); });
+  }
+  /* 先読みだけの間は数えない（見えてから） */
+  if (document.prerendering) document.addEventListener('prerenderingchange', function () { send('view'); }, { once: true });
+  else send('view');
 })();
 </script>
 </body>
