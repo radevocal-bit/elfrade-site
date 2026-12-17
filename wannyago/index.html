@@ -11,12 +11,17 @@
 <meta property="og:url" content="https://elfrade.com/wannyago/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon-winter-256.jpg">
-<link rel="stylesheet" href="style.css?v=1216">
+<link rel="stylesheet" href="style.css?v=1219">
+<script>/* 12月19日13時から、いちばん上を「描く服」に */
+if (Date.now() >= Date.parse('2026-12-19T13:00:00+09:00')) document.documentElement.className = 'kaku';</script>
 </head>
 <body class="lp">
 
-<div class="lp-hero">
+<div class="lp-hero if-mae">
   <img src="img/lp-hero-donoko.jpg?v=1216b" width="900" height="680" alt="うちの子は、どの子？ 柴犬、レトリバー、イタグレ、コーギー、チワワ、パグ、フレブル、トイプードル、ポメラニアン、ダックス、茶トラと三毛の猫が並んでいる">
+</div>
+<div class="lp-hero if-kaku">
+  <img src="img/lp-hero-kaku.jpg?v=1219" loading="lazy" fetchpriority="high" width="900" height="680" alt="うちの子の服、自分で描けます。名前と花を描いた服のダックス、魚の柄の服の猫、空と星の服のトイプードルが並んでいる">
 </div>
 
 <main class="wrap lp-top">
@@ -24,11 +29,21 @@
     <img src="img/icon-winter-256.jpg" width="56" height="56" alt="">
     <div><b>わんにゃ〜ご〜</b><span>犬と猫の育成ゲーム・iPhone用</span></div>
   </div>
-  <h1>犬種も毛色も、<br>何度でも選び直せます。</h1>
+  <h1 class="if-mae">犬種も毛色も、<br>何度でも選び直せます。</h1>
+  <h1 class="if-kaku">指で描くと、<br>そのまま着せられます。</h1>
   <a class="lp-get" href="https://apps.apple.com/jp/app/id6834220746">App Storeで無料で入れる</a>
   <p class="lp-note">ダウンロードも遊ぶのも無料。登録はいりません。</p>
-  <p class="lead">犬は10犬種、猫もいます。<br>5匹まで一緒に暮らせて、服も着せられます。</p>
+  <p class="lead if-mae">犬は10犬種、猫もいます。<br>5匹まで一緒に暮らせて、服も着せられます。</p>
+  <p class="lead if-kaku">着る腹巻を1着、無料で作れます。</p>
+  <p class="lp-note if-kaku">2着目からは1着300円、帽子や小物は100円です。描くだけなら無料です。</p>
 </main>
+
+<section class="wrap if-kaku">
+  <div class="lp-xmas lp-donoko">
+    <img src="img/lp-hero-donoko.jpg?v=1216b" loading="lazy" width="900" height="680" alt="うちの子は、どの子？ 10犬種の犬と猫が並んでいる">
+    <p><b>犬種も毛色も、何度でも選び直せます</b>犬は10犬種、猫もいます。5匹まで一緒に暮らせます。</p>
+  </div>
+</section>
 
 <section class="wrap" id="lpXmas" hidden>
   <div class="lp-xmas">
