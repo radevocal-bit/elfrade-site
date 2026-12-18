@@ -27,9 +27,12 @@
   <a id="go" href="https://apps.apple.com/jp/app/id6834220746?pt=118920900&amp;ct=insta-go&amp;mt=8">App Storeで無料で入れる</a>
 </main>
 <script>
-/* インスタの広告から来た人を、すぐ App Store の頁へ（戻るとインスタに戻れるように replace）。数えるのは Apple の印 ct=insta-go だけ */
+/* インスタの広告から来た人を、すぐ App Store の頁へ（戻るとインスタに戻れるように replace）。数えるのは Apple の印 ct だけ（既定 insta-go・広告ごとに ?c=… で分ける） */
 (function () {
-  var to = document.getElementById('go').href;
+  var a = document.getElementById('go'), c = '';
+  try { c = new URLSearchParams(location.search).get('c') || ''; } catch (e) {}
+  if (/^[a-z0-9-]{1,30}$/.test(c)) a.href = a.href.replace('ct=insta-go', 'ct=' + c);
+  var to = a.href;
   try { location.replace(to); } catch (e) {}
 })();
 </script>
