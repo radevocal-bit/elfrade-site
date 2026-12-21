@@ -99,8 +99,8 @@ table.kv th, table.kv td { overflow-wrap: anywhere; }
 .lp-xmas img { display: block; width: 100%; height: auto; max-height: 300px; object-fit: cover; object-position: 50% 80%; }
 .lp-xmas p { margin: 0; padding: 12px 16px 14px; font-size: 15px; line-height: 1.6; }
 .lp-xmas b { display: block; font-size: 17px; }
-.lp-get { display: block; max-width: 400px; margin: 0 auto; padding: 15px 16px; border-radius: 999px; background: #C8460F; color: #fff; font-size: 18px; font-weight: 800; line-height: 1.3; text-align: center; text-decoration: none; box-shadow: 0 4px 0 #8F300A; }
-.lp-get:active { transform: translateY(3px); box-shadow: 0 1px 0 #8F300A; }
+.lp-get { display: block; max-width: 400px; margin: 0 auto; padding: 15px 16px; border-radius: 999px; background: #0071E3; color: #fff; font-size: 18px; font-weight: 800; line-height: 1.3; text-align: center; text-decoration: none; box-shadow: 0 4px 0 #004C99; }
+.lp-get:active { transform: translateY(3px); box-shadow: 0 1px 0 #004C99; }
 .lp-note { font-size: 14px; color: var(--sub); margin: 12px 0 0; }
 .lp-shots h2 { text-align: center; font-size: 22px; margin: 32px 0 12px; }
 .lp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
@@ -115,5 +115,24 @@ table.kv th, table.kv td { overflow-wrap: anywhere; }
 .lp-bar.on { transform: none; visibility: visible; }
 .lp footer.site { padding-bottom: 110px; }
 /* いちばん上の話（12月19日13時に「描く服」へ） */
-html:not(.kaku) .if-kaku, html:not(.dachs) .if-dachs, html:not(.kaku):not(.dachs) .if-kaku-dachs, html.kaku .if-mae, html.dachs .if-mae { display: none; }
+html:not(.kaku) .if-kaku, html:not(.dachs) .if-dachs, html:not(.kaku):not(.dachs) .if-kaku-dachs, html.kaku .if-mae, html.dachs .if-mae, html.dachs .if-notdachs { display: none; }
+/* 押して選べる一番上（ダックスの広告から来た人） */
+.lp-pick { background: #F0765A; text-align: center; padding: 12px 12px 14px; }
+.lp-pick h1 { margin: 0; font-size: min(27px, 7.2vw); line-height: 1.3; color: #fff; -webkit-text-stroke: 6px #4A2A1C; paint-order: stroke fill; letter-spacing: .02em; }
+.lp-stage { position: relative; width: min(64vw, 36vh, 320px); width: min(64vw, 36svh, 320px); aspect-ratio: 1; margin: 0 auto; border-radius: 50%; background: #F6A18B; }
+.lp-stage img { display: block; width: 100%; height: 100%; }
+.lp-stage img.hop { animation: pkHop .45s ease-out; }
+@keyframes pkHop { 0% { transform: scale(.86); } 45% { transform: translateY(-7%) scale(1.05); } 100% { transform: none; } }
+.lp-stage i { position: absolute; right: -4%; top: 6%; width: 46px; height: 42px; opacity: 0; background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 42'%3E%3Cpath d='M23 39C9 29 3 22 3 13.5C3 7.500 7.500 3.500 13 3.500c4.500 0 8 2.500 10 6.500 2-4 5.500-6.500 10-6.500 5.500 0 10 4 10 10C43 22 37 29 23 39z' fill='%23fff' stroke='%234A2A1C' stroke-width='3'/%3E%3C/svg%3E"); }
+.lp-stage i.on { animation: pkHeart 1s ease-out; }
+@keyframes pkHeart { 0% { opacity: 0; transform: translateY(14px) scale(.5); } 30% { opacity: 1; transform: scale(1.1); } 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(-18px); } }
+.lp-pkname { margin: 4px 0 8px; font-size: 16px; font-weight: 800; line-height: 1.3; color: #3A1E12; }
+.lp-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 380px; margin: 0 auto; }
+.lp-thumbs button { appearance: none; -webkit-appearance: none; border: 3px solid transparent; border-radius: 16px; padding: 0; background: #FFF3EA; cursor: pointer; height: min(19vw, 11vh); height: min(19vw, 11svh); min-height: 52px; max-height: 84px; display: flex; align-items: center; justify-content: center; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+.lp-thumbs button img { height: 96%; width: auto; display: block; }
+.lp-thumbs button[aria-pressed="true"] { border-color: #4A2A1C; background: #fff; }
+.dachs .lp-get small { display: block; font-size: 13px; font-weight: 700; }
+.dachs .lp-top { padding-top: 14px; }
+.dachs .lp-top .lp-app { margin-top: 18px; }
+@media (prefers-reduced-motion: reduce) { .lp-stage img.hop, .lp-stage i.on { animation: none; } }
 .lp-donoko img { max-height: none; }

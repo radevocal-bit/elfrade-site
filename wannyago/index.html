@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://elfrade.com/wannyago/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon-winter-256.jpg">
-<link rel="stylesheet" href="style.css?v=1221b">
+<link rel="stylesheet" href="style.css?v=1221c">
 <script>/* 12月19日13時から、いちばん上を「描く服」に。広告から来た人（?c=…）には、その広告と同じ絵を出す */
 (function () {
   var c = '', d = document.documentElement;
@@ -30,20 +30,36 @@
   <img src="img/lp-hero-kaku.jpg?v=1219" loading="lazy" fetchpriority="high" width="900" height="680" alt="うちの子の服、自分で描けます。名前と花を描いた服のダックス、魚の柄の服の猫、空と星の服のトイプードルが並んでいる">
 </div>
 
-<div class="lp-hero if-dachs">
-  <img src="img/lp-hero-dachs.jpg?v=1221" loading="lazy" fetchpriority="high" width="900" height="665" alt="ダックス、どの色の子がすき？ 黒タン、茶、チョコ、クリームの、短い毛と長い毛のダックスが並んでいる">
+<div class="lp-pick if-dachs">
+  <h1>ダックス、どの子がすき？</h1>
+  <div class="lp-stage"><img id="pkDog" src="img/pick/creaml-0.webp?v=1221c" loading="lazy" fetchpriority="high" width="440" height="440" alt="クリーム・長い毛のダックス"><i id="pkHeart" aria-hidden="true"></i></div>
+  <p class="lp-pkname" id="pkName" aria-live="polite">好きな子を押してみてください</p>
+  <div class="lp-thumbs" id="pkList" role="group" aria-label="好きな子を押すと、大きく出ます">
+    <button type="button" data-k="cream" aria-label="クリーム・短い毛" aria-pressed="false"><img src="img/pick/cream-s.webp?v=1221c" loading="lazy" width="230" height="200" alt=""></button>
+    <button type="button" data-k="red" aria-label="茶色・短い毛" aria-pressed="false"><img src="img/pick/red-s.webp?v=1221c" loading="lazy" width="230" height="200" alt=""></button>
+    <button type="button" data-k="choco" aria-label="チョコ・短い毛" aria-pressed="false"><img src="img/pick/choco-s.webp?v=1221c" loading="lazy" width="230" height="200" alt=""></button>
+    <button type="button" data-k="bt" aria-label="黒タン・短い毛" aria-pressed="false"><img src="img/pick/bt-s.webp?v=1221c" loading="lazy" width="230" height="200" alt=""></button>
+    <button type="button" data-k="creaml" aria-label="クリーム・長い毛" aria-pressed="true"><img src="img/pick/creaml-s.webp?v=1221c" loading="lazy" width="230" height="200" alt=""></button>
+    <button type="button" data-k="redl" aria-label="茶色・長い毛" aria-pressed="false"><img src="img/pick/redl-s.webp?v=1221c" loading="lazy" width="230" height="200" alt=""></button>
+    <button type="button" data-k="chocol" aria-label="チョコ・長い毛" aria-pressed="false"><img src="img/pick/chocol-s.webp?v=1221c" loading="lazy" width="230" height="200" alt=""></button>
+    <button type="button" data-k="btl" aria-label="黒タン・長い毛" aria-pressed="false"><img src="img/pick/btl-s.webp?v=1221c" loading="lazy" width="230" height="200" alt=""></button>
+  </div>
 </div>
 
 <main class="wrap lp-top">
-  <div class="lp-app">
+  <div class="lp-app if-notdachs">
     <img src="img/icon-winter-256.jpg" width="56" height="56" alt="">
     <div><b>わんにゃ〜ご〜</b><span>犬と猫の育成ゲーム・iPhone用</span></div>
   </div>
   <h1 class="if-mae">犬種も毛色も、<br>何度でも選び直せます。</h1>
   <h1 class="if-kaku">指で描くと、<br>そのまま着せられます。</h1>
-  <h1 class="if-dachs">毛色も、毛の長さも、<br>何度でも選び直せます。</h1>
-  <a class="lp-get" href="https://apps.apple.com/jp/app/id6834220746">App Storeで無料で入れる</a>
+  <a class="lp-get" href="https://apps.apple.com/jp/app/id6834220746"><small class="if-dachs">この子をアプリで迎える</small>App Storeで無料で始める</a>
+  <p class="lp-note if-dachs">アプリで迎えるときに、同じ毛色と毛の長さを選べます。</p>
   <p class="lp-note">ダウンロードも遊ぶのも無料。登録はいりません。</p>
+  <div class="lp-app if-dachs">
+    <img src="img/icon-winter-256.jpg" width="56" height="56" alt="">
+    <div><b>わんにゃ〜ご〜</b><span>犬と猫の育成ゲーム・iPhone用</span></div>
+  </div>
   <p class="lead if-mae">犬は10犬種、猫もいます。<br>5匹まで一緒に暮らせて、服も着せられます。</p>
   <p class="lead if-dachs">うちの子に似せてむかえて、<br>いっしょに暮らせます。</p>
   <p class="lead if-kaku">着る腹巻を1着、無料で作れます。</p>
@@ -97,7 +113,27 @@
   © 2026 <a href="../">ELFRADE（つくったもの一覧へ）</a>
 </footer>
 
-<div class="lp-bar" id="lpBar"><a class="lp-get" href="https://apps.apple.com/jp/app/id6834220746">App Storeで無料で入れる</a></div>
+<script>
+/* 押した子を大きく出す（送らない・覚えない） */
+(function () {
+  if (document.documentElement.className !== 'dachs') return;
+  var big = document.getElementById('pkDog'), name = document.getElementById('pkName'), heart = document.getElementById('pkHeart'), list = document.getElementById('pkList'), now = '';
+  function show(k, n, tap) {
+    now = k;
+    big.src = 'img/pick/' + k + '-0.webp?v=1221c'; big.alt = n + 'のダックス'; if (tap) name.textContent = n;
+    var mv = new Image(); mv.onload = function () { if (now === k) big.src = mv.src; }; mv.src = 'img/pick/' + k + '.webp?v=1221c';
+    var b = list.querySelectorAll('button');
+    for (var i = 0; i < b.length; i++) b[i].setAttribute('aria-pressed', String(b[i].getAttribute('data-k') === k));
+    if (tap) { big.classList.remove('hop'); heart.classList.remove('on'); void big.offsetWidth; big.classList.add('hop'); heart.classList.add('on'); }
+  }
+  list.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button') : null;
+    if (b) show(b.getAttribute('data-k'), b.getAttribute('aria-label'), true);
+  });
+  window.addEventListener('load', function () { if (!now) show('creaml', 'クリーム・長い毛', false); });
+})();
+</script>
+<div class="lp-bar" id="lpBar"><a class="lp-get" href="https://apps.apple.com/jp/app/id6834220746">App Storeで無料で始める</a></div>
 
 <script>
 document.getElementById('lpXmas').hidden = Date.now() >= Date.parse('2026-12-26T05:00:00+09:00');
@@ -108,7 +144,7 @@ document.getElementById('lpXmas').hidden = Date.now() >= Date.parse('2026-12-26T
 })();
 </script>
 <script>
-/* 数えるだけ：開いた数と「App Storeで無料で入れる」を押した数（来た元の種類だけ。クッキーは使わない・名前や番号は送らない） */
+/* 数えるだけ：開いた数と「App Storeで無料で始める」を押した数（来た元の種類だけ。クッキーは使わない・名前や番号は送らない） */
 (function () {
   /* ★ Apple の印はここだけ：PT に番号を入れると、ストアへのリンクに付く（空なら今のリンクのまま・このscriptが動かないときも今のリンクのまま） */
   var PT = '118920900', CT = { insta: 'insta', tiktok: 'tiktok', search: 'search', other: 'site' };
