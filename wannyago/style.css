@@ -115,5 +115,5 @@ table.kv th, table.kv td { overflow-wrap: anywhere; }
 .lp-bar.on { transform: none; visibility: visible; }
 .lp footer.site { padding-bottom: 110px; }
 /* いちばん上の話（12月19日13時に「描く服」へ） */
-html:not(.kaku) .if-kaku, html.kaku .if-mae { display: none; }
+html:not(.kaku) .if-kaku, html:not(.dachs) .if-dachs, html:not(.kaku):not(.dachs) .if-kaku-dachs, html.kaku .if-mae, html.dachs .if-mae { display: none; }
 .lp-donoko img { max-height: none; }
